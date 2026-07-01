@@ -1,13 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { User } from './types/user';
 import { SearchBar } from './components/SearchBar';
 import { UserCard } from './components/UserCard';
+import { UserModal } from './components/UserModal';
 
 function App() {
   const [users, setUsers] = useState<User[]>([]);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [selectedUser, setSelectedUser] = useState<User | null>(null);
 
   useEffect(() => {
     fetch('https://jsonplaceholder.typicode.com/users')
@@ -35,22 +37,27 @@ function App() {
   return (
     <div style={{ maxWidth: '600px', margin: '0 auto', padding: '20px' }}>
       <h1>Lista de Usuários</h1>
-
+      
       <SearchBar value={search} onChange={setSearch} />
 
       <div>
         {filteredUsers.length > 0 ? (
           filteredUsers.map((user) => (
-            <UserCard
-              key={user.id}
-              user={user}
-              onClick={() => {}}
+            <UserCard 
+              key={user.id} 
+              user={user} 
+              onClick={() => setSelectedUser(user)} 
             />
           ))
         ) : (
           <p>Nenhum usuário encontrado.</p>
         )}
       </div>
+
+      <UserModal 
+        user={selectedUser} 
+        onClose={() => setSelectedUser(null)} 
+      />
     </div>
   );
 }
