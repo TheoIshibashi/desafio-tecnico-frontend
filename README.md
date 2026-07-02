@@ -1,75 +1,52 @@
-# React + TypeScript + Vite
+# Desafio Técnico Front-End
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação desenvolvida com **React**, **Vite** e **TypeScript** para consumir a API pública JSONPlaceholder e exibir uma lista de usuários.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Lista usuários vindos da API JSONPlaceholder.
+- Exibe nome e email de cada usuário.
+- Permite buscar usuários pelo nome.
+- Exibe detalhes do usuário selecionado em um modal.
+- Mostra estados de carregamento e erro.
+- Código organizado em componentes reutilizáveis e tipado com TypeScript.
 
-## React Compiler
+## Tecnologias utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite
+- TypeScript
+- CSS
 
-## Expanding the ESLint configuration
+## 🚀 Como Rodar o Projeto
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Primeiro, instale as dependências:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+npm install
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Depois, inicie o servidor de desenvolvimento:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+npm run dev
 
-```
+---
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 💻 Como Funciona
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+* **Carregamento Automático:** Ao abrir a aplicação, a lista de usuários será carregada automaticamente.
+* **Filtro de Busca:** Você pode digitar no campo de busca para filtrar usuários pelo nome.
+* **Detalhes do Usuário:** Ao clicar em um usuário da lista, um modal será aberto exibindo mais informações:
+  * Nome completo
+  * Email
+  * Telefone
+  * Empresa
+  * Cidade
+* **Fechar Modal:** Para fechar o modal, clique no botão Fechar.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
 
-```
+## 🛠️ Tecnologias e Conceitos Avaliados
+
+* React & TypeScript
+* Organização de código limpa e estruturada
+* Consumo de API assíncrona
+* Criação de interfaces simples e intuitivas
